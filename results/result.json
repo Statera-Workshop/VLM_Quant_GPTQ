@@ -1,0 +1,17 @@
+{
+ "name": "quant_gptq",
+ "group": "QUANT",
+ "stage": "S-fit",
+ "verdict": "pass",
+ "reason": "closer to the unquantised model than plain rounding",
+ "metric": "KL to the unquantised model (lower is better)",
+ "value": 0.0765,
+ "chance": 7.942,
+ "first10_loss": null,
+ "last10_loss": null,
+ "gpu_h": 0.04,
+ "gpu": "0",
+ "seed": 777,
+ "date": "2026-12-26 15:26",
+ "notes": "GPTQ (Frantar et al. 2023), own PyTorch code: 4-bit weights, one asymmetric scale per output channel, damping 1 %, layer by layer on already quantised inputs, no activation order; Qwen/Qwen2.5-VL-3B-Instruct; reference = rounding to nearest, 4-bit per channel; accuracy on 200 questions: unquantised 0.775, reference 0.010, method 0.785; model size 7.51 GB in 16 bit -> 3.35 GB (computed, image encoder and embeddings stay in 16 bit); seed 777"
+}
